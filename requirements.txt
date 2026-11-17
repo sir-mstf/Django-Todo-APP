@@ -1,0 +1,14 @@
+django
+django-decouple
+pillow
+djangorestframework
+
+markdown
+django-filter
+drf-yasg
+djangorestframework-simplejwt
+
+django-mail-templated
+
+pytest
+pytest-django
