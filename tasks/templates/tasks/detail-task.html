@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}
+Task detail
+{% endblock %}
+{% block content %}
+    <h1>Details of your task</h1>
+<div>
+    {{ task.title }}
+    {{ task.description }}
+    {{ task.status }}
+</div>
+    <div>
+        <a href="{% url 'task-update' task.pk %}">Edit this task</a>
+        <a href="{% url 'delete-task' task.pk %}">Delete this task</a>
+    </div>
+{% endblock %}

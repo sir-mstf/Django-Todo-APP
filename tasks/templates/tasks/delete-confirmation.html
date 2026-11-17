@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}
+Confirm your deletion
+{% endblock %}
+{% block content %}
+    <h2>
+    Are you sure for delete this task?
+    </h2>
+    <div>
+    <a href="{% url 'task-list' %}">No, i'm not sure</a>
+    <form method="post" action="{% url 'delete-task' task.pk %}">
+        {% csrf_token %}
+            <button>Confirm</button>
+    </form>
+    </div>
+{% endblock %}

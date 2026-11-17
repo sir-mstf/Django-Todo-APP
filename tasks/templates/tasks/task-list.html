@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}
+Task list
+{% endblock %}
+
+{% block content %}
+<h1>
+Welcome
+this is index page for TASKS MODULE
+</h1>
+
+{% for task in todo_list %}
+    <div>
+    {{ task.title }}
+    {{ task.description }}
+    {{ task.status }}
+    <a href="{% url 'task-detail' task.pk %}">view detail </a>
+    </div>
+{% endfor %}
+    {% for page in paginator.page_range %}
+        <li><a href="?page={{ page }}">{{ page }}</a></li>
+    {% endfor %}
+    <h5>Current Page: {{ page_obj.number }}</h5>
+<a href="{% url 'make-task' %}">Make new task</a>
+{% endblock %}
+
+

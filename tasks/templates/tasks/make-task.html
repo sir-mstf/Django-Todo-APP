@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}
+Make task
+{% endblock %}
+{% block content %}
+<h1>Make and update your task in this page</h1>
+
+<form method="post" action="{% url 'make-task' %}">
+    {% csrf_token %}
+<div>
+    {{ form.title.label }}
+    {{ form.title }}
+    {{ form.title.errors }}
+</div>
+<div>
+    {{ form.description.label }}
+    {{ form.description }}
+    {{ form.errors }}
+</div>
+<div>
+    {{ form.status.label }}
+    {{ form.status }}
+    {{ form.status.errors }}
+</div>
+    <button>Submit</button>
+</form>
+{% endblock %}

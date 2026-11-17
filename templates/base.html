@@ -1,0 +1,16 @@
+{% load render_partial %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head>
+        <title>
+            {% block title %}{% endblock %}
+        </title>
+        {% render_partial 'home_module.views.site_user_component' %}
+    </head>
+
+    <body class="bg-light">
+    <div class="container mt-4">
+            {% block content %}{% endblock %}
+        </div>
+    </body>
+</html>
