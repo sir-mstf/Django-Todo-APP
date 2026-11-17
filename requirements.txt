@@ -12,3 +12,5 @@ django-mail-templated
 
 pytest
 pytest-django
+
+django-render-partial
