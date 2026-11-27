@@ -85,3 +85,16 @@ class ResetPasswordApiView(generics.GenericAPIView):
         user_obj.save()
         return Response({'details': 'your password was changed successfully'})
 
+
+class CreateUserApiView(generics.CreateAPIView):
+    serializer_class = serializers.CreateUserSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user_obj = models.User.objects.create_user(username=serializer.validated_data['email'],
+                                                   email=serializer.validated_data['email'],
+                                                   password=serializer.validated_data['password'])
+        user_obj.save()
+        return Response({'details': 'user was created'})
+
